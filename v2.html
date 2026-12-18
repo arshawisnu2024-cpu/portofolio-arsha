@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372b">
+  <meta name="description" content="Portofolio Arsha Wisnu Ramadhan, mahasiswa Teknologi Informasi UNY dengan IPK 3.58/4.00, berfokus pada pengembangan web, analisis sistem, dan teknologi bisnis.">
+  <title>Arsha Wisnu Ramadhan | Portofolio Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17231e;
+      --muted: #65736b;
+      --green: #12372b;
+      --green-2: #245c45;
+      --lime: #d8eaa7;
+      --cream: #f7f8f5;
+      --white: #ffffff;
+      --line: #e1e7e1;
+      --serif: "DM Sans", Arial, sans-serif;
+      --display: "Manrope", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      border-bottom: 1px solid rgba(221, 227, 220, .9);
+      background: rgba(246, 247, 242, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-family: var(--display);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+    .brand-name { display: grid; line-height: 1.1; }
+    .brand-name strong { font-family: var(--display); font-size: .95rem; }
+    .brand-name small { margin-top: 5px; color: var(--muted); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center;     gap: 34px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline: 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white) !important;
+    }
+    .menu-button { display: none; border: 0; background: transparent; color: var(--green); cursor: pointer; }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 84px;
+      padding-block: 82px 96px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      color: var(--green-2);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #82aa62;
+      box-shadow: 0 0 0 5px rgba(130, 170, 98, .13);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 740px;
+      margin-bottom: 20px;
+      font-family: var(--display);
+      font-size: clamp(4rem, 7vw, 6.4rem);
+      line-height: .96;
+      letter-spacing: -.08em;
+    }
+    h1 span { color: var(--green-2); }
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+    .hero-role {
+      margin: -5px 0 18px;
+      color: var(--green-2);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+    }
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 600px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-highlight { display: grid; gap: 3px; }
+    .hero-highlight + .hero-highlight { padding-left: 20px; border-left: 1px solid var(--line); }
+    .hero-highlight strong { color: var(--green); font-family: var(--display); font-size: 1.05rem; }
+    .hero-highlight span { color: var(--muted); font-size: .72rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding-inline: 20px;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #0d2a20; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--green); background: var(--white); }
+
+    .hero-visual { position: relative; }
+    .portrait {
+      position: relative;
+      width: min(100%, 420px);
+      margin-inline: auto;
+      overflow: hidden;
+      border: 8px solid var(--white);
+      border-radius: 190px 190px 28px 28px;
+      background: #e7ece5;
+      box-shadow: 0 28px 70px rgba(23, 36, 30, .14);
+    }
+    .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
+    .availability {
+      position: absolute;
+      right: -20px;
+      bottom: 28px;
+      max-width: 220px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 14px 38px rgba(23, 36, 30, .1);
+    }
+    .availability strong { display: block; color: var(--green); font-size: .82rem; }
+    .availability span { color: var(--muted); font-size: .76rem; }
+
+    section { border-top: 1px solid var(--line); }
+    .section { padding-block: 104px; }
+    .section-heading { max-width: 740px; margin-bottom: 44px; }
+    .kicker {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--green-2);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-bottom: 14px;
+      font-family: var(--display);
+      font-size: clamp(2.3rem, 4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .section-heading p {     max-width: 660px;
+    margin-bottom: 0;
+    font-size: .98rem;
+    line-height: 1.75; color: var(--muted); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 96px;
+    }
+    .education-card {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--green-2);
+      background: #eef2eb;
+    }
+    .education-card strong { display: block; color: var(--green); font-family: var(--display); }
+    .education-card span { display: block; color: var(--muted); font-size: .84rem; }
+    .about-copy { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .about-copy strong { color: var(--ink); }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .chip {
+      padding: 7px 11px;
+      border: 1px solid #dfe6dc;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .skill-card {
+      min-height: 220px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(23,36,30,.035);
+    }
+    .skill-card h3 { margin-bottom: 18px; color: var(--green); font-family: var(--display); font-size: 1.08rem; }
+    .skill-card ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .skill-card li { padding: 7px 10px; border: 1px solid #e8ede7; border-radius: 8px; background: #f8faf7; color: #53625a; font-size: .78rem; line-height: 1.45; }
+
+    #proyek { background: #f0f3ef; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .project {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(23,36,30,.045);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .project:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(23, 36, 30, .1); }
+    .project-index {
+      position: relative;
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 20%, rgba(216,234,167,.62), transparent 38%), linear-gradient(135deg,#e7eee5,#dce7dc);
+      color: var(--green);
+      font-family: var(--display);
+      font-size: 4.2rem;
+      font-weight: 800;
+      letter-spacing: -.1em;
+    }
+    .project-index::before, .project-index::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(18,55,43,.12);
+      border-radius: 50%;
+    }
+    .project-index::before { width: 220px; height: 220px; right: -44px; top: -110px; }
+    .project-index::after { width: 160px; height: 160px; left: -55px; bottom: -100px; }
+    .project-index span { position: relative; z-index: 1; }
+    .project-cover {
+      width: 100%;
+      height: 190px;
+      padding: 10px;
+      background: #eef1ed;
+      object-fit: contain;
+    }
+    .project-body { display: flex; flex: 1; flex-direction: column; padding: 26px 28px 28px; }
+    .project-type { color: var(--green-2); font-size: .68rem; font-weight: 800; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; }
+    .project h3 { margin: 9px 0 10px; font-family: var(--display); font-size: 1.25rem; line-height: 1.3; letter-spacing: -.025em; }
+    .project p { flex: 1; margin-bottom: 20px; color: var(--muted); font-size: .88rem; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tags span { padding: 6px 9px; border: 1px solid #e6ebe5; border-radius: 6px; background: #f8faf7; color: var(--green); font-size: .68rem; font-weight: 700; }
+
+    .contact { background: var(--green); color: var(--white); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr .72fr;
+      align-items: start;
+      gap: 80px;
+      padding-block: 56px;
+    }
+    .contact h2 { max-width: 650px; margin: 0; }
+    .contact .kicker { color: var(--lime); }
+    .contact-details { display: grid; gap: 10px; }
+    .contact-details a {
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 16px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      color: var(--white);
+      font-size: .82rem;
+      text-decoration: none;
+    }
+    .contact-details a:hover { background: rgba(255,255,255,.07); }
+    .contact-languages {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px 0;
+      color: rgba(255,255,255,.72);
+      font-size: .78rem;
+    }
+    .contact-languages strong { color: var(--white); text-align: right; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.12); background: #0d2a20; color: rgba(255,255,255,.72); }
+    .footer-inner {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: .76rem;
+    }
+    .footer-inner strong { color: var(--white); }
+
+    :focus-visible { outline: 3px solid #8ea86f; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-button { display: grid; width: 44px; height: 44px; place-items: center; }
+      .nav.open .nav-links {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        top: calc(100% - 1px);
+        display: grid;
+        gap: 4px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: 0 16px 40px rgba(23,36,30,.12);
+      }
+      .nav.open .nav-links a { padding: 10px 12px; }
+      .hero { min-height: auto; grid-template-columns: 1fr 1fr; gap: 36px; padding-block: 72px; }
+      .hero-visual { max-width: 360px; width: 100%; margin-inline: auto; }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 42px; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, 1200px); }
+      .nav { min-height: 68px; }
+      .brand-name { display: grid; }
+      .brand-name strong { font-size: .84rem; }
+      .brand-name small { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 56px 66px; }
+      h1 { font-size: clamp(2.8rem, 12.5vw, 4rem); }
+      .hero-copy { font-size: .96rem; }
+      .hero-highlights { margin-top: 28px; padding-top: 18px; }
+      .hero-highlight + .hero-highlight { padding-left: 12px; }
+      .hero-highlight strong { font-size: .94rem; }
+      .hero-highlight span { font-size: .66rem; }
+      .hero-visual { max-width: 340px; }
+      .availability { right: -6px; bottom: 18px; }
+      .section { padding-block: 72px; }
+      .section-heading { margin-bottom: 30px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; gap: 14px; }
+      .skill-card { min-height: auto; padding: 22px; }
+      .project-index, .project-cover { min-height: 170px; height: 170px; }
+      .project-body { padding: 22px; }
+      .contact-inner { gap: 30px; padding-block: 42px 52px; }
+      .contact-details a { gap: 12px; padding-inline: 13px; font-size: .76rem; }
+      .contact-details a strong { overflow-wrap: anywhere; text-align: right; }
+      .contact-languages { gap: 12px; padding-inline: 13px; }
+      .footer-inner { min-height: 100px; align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 32px); }
+      .actions .button { width: 100%; }
+      .hero-highlights { grid-template-columns: 1fr 1fr 1.2fr; }
+      .hero-highlight + .hero-highlight { padding-left: 9px; }
+      .hero-highlight strong { font-size: .84rem; }
+      .project-index, .project-cover { min-height: 150px; height: 150px; }
+      .contact-languages { flex-direction: column; gap: 2px; }
+      .contact-languages strong { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Arsha, kembali ke beranda">
+        <span class="brand-mark">AR</span>
+        <span class="brand-name">
+          <strong>Arsha Wisnu Ramadhan</strong>
+          <small>Portofolio</small>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a class="nav-cta" href="#kontak">Hubungi Saya</a>
+      </div>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="beranda">
+      <div class="hero container">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Terbuka untuk kesempatan magang</span>
+          <h1>Arsha Wisnu <span>Ramadhan</span></h1>
+          <p class="hero-role">Mahasiswa Teknologi Informasi · IT &amp; Business Technology</p>
+          <p class="hero-copy">
+            Mahasiswa Teknologi Informasi UNY dengan IPK 3,58/4,00. Berfokus pada pengembangan web, analisis sistem, dan UI/UX—mengubah kebutuhan pengguna dan bisnis menjadi solusi digital yang jelas dan fungsional.
+          </p>
+          <div class="actions">
+            <a class="button" href="#proyek">Jelajahi Proyek <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#kontak">Diskusikan Magang</a>
+          </div>
+          <div class="hero-highlights" aria-label="Ringkasan profil">
+            <div class="hero-highlight"><strong>3,58 / 4,00</strong><span>IPK Kumulatif</span></div>
+            <div class="hero-highlight"><strong>Semester 5</strong><span>Teknologi Informasi</span></div>
+            <div class="hero-highlight"><strong>UNY</strong><span>Yogyakarta, Indonesia</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="portrait">
+            <img src="Arsha.jpeg" alt="Foto profil Arsha Wisnu Ramadhan" fetchpriority="high">
+          </figure>
+          <div class="availability">
+            <strong>Terbuka untuk magang</strong>
+            <span>Yogyakarta, Indonesia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="section container about-grid">
+        <div>
+          <span class="kicker">Tentang saya</span>
+          <h2>Menghubungkan kebutuhan pengguna dengan teknologi.</h2>
+          <div class="education-card">
+            <strong>Universitas Negeri Yogyakarta (UNY)</strong>
+            <span>Sarjana Teknologi Informasi · 2024 – Sekarang</span>
+            <span>Yogyakarta, Indonesia</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>
+            Mahasiswa program sarjana Teknologi Informasi semester lima di Universitas Negeri Yogyakarta dengan IPK 3,58/4,00. Memiliki minat di bidang Teknologi Informasi, Analisis Bisnis, Pengembangan Sistem, dan Pengembangan Produk Digital. Berpengalaman dalam proyek akademik yang mencakup pengembangan aplikasi web, manajemen basis data, desain UI/UX, riset pengguna, serta analisis alur kerja sistem. Memiliki pengetahuan dasar mengenai pemrograman, manajemen basis data, dan pengembangan perangkat lunak, disertai kemampuan berpikir analitis dan pemecahan masalah yang kuat. Mencari kesempatan magang untuk menerapkan pengetahuan teknis serta berkontribusi dalam pengembangan solusi bisnis berbasis teknologi.
+          </p>
+          <p>
+            Saya ingin membawa rasa ingin tahu, komunikasi yang kolaboratif, dan perhatian pada detail ke tim magang—sambil terus berkembang melalui pekerjaan nyata.
+          </p>
+          <div class="chip-list" aria-label="Minat profesional">
+            <span class="chip">Business Analyst</span>
+            <span class="chip">System Analyst</span>
+            <span class="chip">Web Developer</span>
+            <span class="chip">Software Developer</span>
+            <span class="chip">UI/UX Designer</span>
+            <span class="chip">IT Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keahlian">
+      <div class="section container">
+        <div class="section-heading">
+          <span class="kicker">Keahlian</span>
+          <h2>Fondasi teknis dan analisis.</h2>
+          <p>Kombinasi kemampuan pengembangan, pemodelan kebutuhan, dan desain pengalaman pengguna.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Pemrograman & Framework</h3>
+            <ul>
+              <li>PHP, Java, JavaScript, Dart</li>
+              <li>HTML, CSS</li>
+              <li>Laravel, Flutter</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Basis Data & Tools</h3>
+            <ul>
+              <li>MySQL, Supabase, Firebase</li>
+              <li>Git, GitHub</li>
+              <li>Visual Studio Code</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>UI/UX & Analisis</h3>
+            <ul>
+              <li>Figma, wireframing, prototyping, desain antarmuka</li>
+              <li>Analisis kebutuhan, alur pengguna, proses bisnis</li>
+              <li>Riset pengguna, dokumentasi sistem</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyek">
+      <div class="section container">
+        <div class="section-heading">
+          <span class="kicker">Pengalaman proyek</span>
+          <h2>Karya yang menunjukkan cara saya berpikir dan membangun.</h2>
+          <p>Empat proyek akademik yang memadukan pengembangan produk, analisis sistem, dan riset pengalaman pengguna.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project">
+            <img class="project-cover" src="OnlineShop.png" alt="Tampilan aplikasi web e-commerce dengan katalog dan fitur pencarian" loading="lazy">
+            <div class="project-body">
+              <span class="project-type">Proyek akademik · Pengembangan web & proses bisnis</span>
+              <h3>Aplikasi Web E-Commerce</h3>
+              <p>Membangun aplikasi Laravel dengan katalog, filter, pagination, keranjang, dan dashboard admin. Menerapkan autentikasi, validasi input, kontrol akses berbasis peran, MVC, dan migrasi basis data.</p>
+              <div class="tags"><span>Laravel</span><span>PHP</span><span>MVC</span><span>RBAC</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <img class="project-cover" src="Lost%20n%20Found.jpg" alt="Tampilan sistem Campus Find untuk pencarian dan pelaporan barang hilang di UNY" loading="lazy">
+            <div class="project-body">
+              <span class="project-type">Proyek akademik · Pengembangan web & analisis sistem</span>
+              <h3>Lost and Found Kampus</h3>
+              <p>Berkontribusi pada sistem Laravel/PHP untuk pelaporan dan pencarian barang hilang, termasuk alur pengajuan klaim serta verifikasi administrator dengan basis data terstruktur.</p>
+              <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Git</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <img class="project-cover" src="Mind%20Mate.jpg" alt="Gambaran prototipe dan alur interaksi aplikasi MindMate AI di Figma" loading="lazy">
+            <div class="project-body">
+              <span class="project-type">Proyek akademik · Desain UI/UX & pengembangan produk</span>
+              <h3>MindMate AI</h3>
+              <p>Menerjemahkan riset lima responden menjadi user flow, wireframe, dan prototipe Figma untuk konsep pendamping belajar yang mendukung verifikasi informasi dan berpikir kritis.</p>
+              <div class="tags"><span>Figma</span><span>Wireframe</span><span>Prototype</span><span>User Research</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <img class="project-cover" src="Shopee.jpg" alt="Rangkaian desain ulang alur pemesanan dan pemilihan voucher ShopeeFood" loading="lazy">
+            <div class="project-body">
+              <span class="project-type">Proyek akademik · Riset UX & analisis bisnis</span>
+              <h3>Analisis & Redesign Pengalaman ShopeeFood</h3>
+              <p>Mengkaji kendala transparansi harga dan pemilihan voucher, memetakan user journey serta task flow, lalu merumuskan rekomendasi redesign berdasarkan prinsip HCI.</p>
+              <div class="tags"><span>HCI</span><span>User Journey</span><span>Task Flow</span><span>Figma</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontak">
+      <div class="contact-inner container">
+        <div>
+          <span class="kicker">Kontak</span>
+          <h2>Mari bangun solusi digital yang berdampak.</h2>
+        </div>
+        <div class="contact-details">
+          <a href="mailto:arsha.ramadhan06@gmail.com"><span>Email</span><strong>arsha.ramadhan06@gmail.com</strong></a>
+          <a href="tel:+6282172739331"><span>Telepon</span><strong>+62 821-7273-9331</strong></a>
+          <a href="https://www.linkedin.com/in/arsha-wisnu-ramadhan-6a84042b6/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Arsha Wisnu Ramadhan ↗</strong></a>
+          <a href="https://github.com/arshawisnu2024-cpu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>arshawisnu2024-cpu ↗</strong></a>
+          <div class="contact-languages"><span>Bahasa</span><strong>Indonesia (Native) · English (Intermediate)</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <strong>Arsha Wisnu Ramadhan</strong>
+      <span>Information Technology Student · Yogyakarta, Indonesia · <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.querySelector('.nav');
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+    });
+
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Buka menu');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
